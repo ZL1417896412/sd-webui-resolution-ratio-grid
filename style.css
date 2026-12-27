@@ -1,36 +1,125 @@
-#quick_resolution_presets_txt2img,
-#quick_resolution_presets_img2img {
-    margin-top: 6px;
+[id^="resolution_ratio_grid_"] .rrg-panel {
+    border: 1px solid var(--border-color-primary);
+    border-radius: var(--block-radius);
+    background: var(--block-background-fill);
+    color: var(--body-text-color);
 }
 
-#quick_resolution_presets_txt2img .quick-resolution-presets-row,
-#quick_resolution_presets_img2img .quick-resolution-presets-row {
-    align-items: stretch;
-    gap: 8px;
-    margin: 4px 0;
-}
-
-#quick_resolution_presets_txt2img .quick-resolution-presets-label-wrap,
-#quick_resolution_presets_img2img .quick-resolution-presets-label-wrap {
-    flex: 0 0 44px;
-    min-width: 44px;
-}
-
-#quick_resolution_presets_txt2img .quick-resolution-presets-label,
-#quick_resolution_presets_img2img .quick-resolution-presets-label {
-    align-items: center;
-    display: flex;
+[id^="resolution_ratio_grid_"] summary {
+    cursor: pointer;
+    padding: 0.55rem 0.7rem;
     font-weight: 600;
-    height: 100%;
-    justify-content: center;
-    opacity: 0.8;
 }
 
-#quick_resolution_presets_txt2img button.quick-resolution-presets-button,
-#quick_resolution_presets_img2img button.quick-resolution-presets-button {
-    flex: 1 1 90px;
-    min-width: 86px;
-    padding-left: 8px;
-    padding-right: 8px;
+[id^="resolution_ratio_grid_"] .rrg-current {
+    float: right;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+[id^="resolution_ratio_grid_"] [data-rrg-manual],
+[id^="resolution_ratio_grid_"] legend,
+[id^="rrg-align-label-"] {
+    color: var(--body-text-color-subdued);
+    font-size: 0.82em;
+}
+
+[id^="resolution_ratio_grid_"] .rrg-body {
+    display: grid;
+    gap: 0.45rem;
+    padding: 0 0.65rem 0.65rem;
+}
+
+[id^="resolution_ratio_grid_"] .rrg-settings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+}
+
+[id^="resolution_ratio_grid_"] .rrg-field {
+    display: flex;
+    flex: 1 1 12rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+}
+
+[id^="resolution_ratio_grid_"] .rrg-stepper,
+[id^="resolution_ratio_grid_"] .rrg-align {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+[id^="resolution_ratio_grid_"] .rrg-align .rrg-buttons {
+    flex: 1;
+}
+
+[id^="resolution_ratio_grid_"] .rrg-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+[id^="resolution_ratio_grid_"] .rrg-buttons button {
+    flex: 1 0 3rem;
+}
+
+[id^="resolution_ratio_grid_"] fieldset {
+    border: 0;
+    margin: 0;
+    min-width: 0;
+    padding: 0;
+}
+
+[id^="resolution_ratio_grid_"] input,
+[id^="resolution_ratio_grid_"] button {
+    min-height: 1.75rem;
+    padding: 0.12rem 0.45rem;
+    border: 1px solid var(--border-color-primary);
+    border-radius: var(--input-radius);
+    color: inherit;
+    line-height: 1.25;
+    text-align: center;
+}
+
+[id^="resolution_ratio_grid_"] input {
+    width: 5.75rem;
+    background: var(--input-background-fill);
+}
+
+[id^="resolution_ratio_grid_"] button {
+    background: var(--button-secondary-background-fill);
+}
+
+[id^="resolution_ratio_grid_"] button:not([aria-pressed="true"]):hover:not(:disabled) {
+    background: var(--button-secondary-background-fill-hover);
+}
+
+[id^="resolution_ratio_grid_"] button[aria-pressed="true"] {
+    background: var(--button-primary-background-fill);
+    border-color: var(--button-primary-border-color);
+    color: var(--button-primary-text-color);
+}
+
+[id^="resolution_ratio_grid_"] button:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+[id^="resolution_ratio_grid_"] [aria-invalid="true"],
+[id^="resolution_ratio_grid_"] [data-rrg-status] {
+    color: var(--error-text-color, var(--body-text-color));
+}
+
+[id^="resolution_ratio_grid_"] [data-rrg-status] {
+    font-size: 0.85em;
+}
+
+/* Resize by uses a scale factor and ignores the width and height controls. */
+#tab_img2img:has(#img2img_tab_resize_to[style*="display: none"]) #resolution_ratio_grid_img2img {
+    display: none;
 }
